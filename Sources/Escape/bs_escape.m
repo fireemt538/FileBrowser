@@ -1,4 +1,4 @@
-#import "Bridging.h"
+#import "../Bridging.h"
 #import "bs_bookmark.h"
 #import <Foundation/Foundation.h>
 #import <dlfcn.h>
@@ -258,17 +258,4 @@ int bs_grant(const char *target_cstr, char **error) {
 
         NSString *resolved = nil;
         @try { resolved = [[w valueForKey:@"url"] path]; } @catch (__unused NSException *x) {}
-        LOG(@"depth %ld -> %@", (long)d, resolved ?: @"(nil)");
-
-        if (!resolved || ![resolved.stringByStandardizingPath isEqualToString:target]) continue;
-
-        int64_t handle = consume_scope(w);
-        if (handle < 0) { LOG(@"depth %ld: no scope in reply", (long)d); continue; }
-
-        int after = access(target.fileSystemRepresentation, R_OK | W_OK);
-        LOG(@"consumed handle %lld, writable=%@", handle, after == 0 ? @"yes" : @"no");
-        if (after == 0) return 0;
-    }
-
-    return FAIL(error, @"no depth resolved to the target");
-}
+        LOG
